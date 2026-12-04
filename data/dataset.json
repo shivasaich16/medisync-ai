@@ -1,0 +1,1029 @@
+{
+ "dataset": "MediSync_AI_Synthetic_Dataset",
+ "synthetic": true,
+ "note": "100% fictional. No real persons.",
+ "patients": [
+  {
+   "patient_id": "SYN-0001",
+   "synthetic": true,
+   "name": "Alder Voss",
+   "dob": "1968-03-14",
+   "sex": "M",
+   "insurance_plan": "SYN-PLAN-B",
+   "conditions": [
+    {
+     "dx": "Type 2 diabetes mellitus",
+     "icd10": "E11.9",
+     "onset": "2019",
+     "synthetic": true
+    },
+    {
+     "dx": "Essential hypertension",
+     "icd10": "I10",
+     "onset": "2017",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Penicillin",
+     "reaction": "Rash",
+     "severity": "Moderate",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Metformin",
+     "dose": "1000 mg",
+     "frequency": "BID",
+     "start": "2019-06-01",
+     "prescriber": "SYN-DR-A01",
+     "synthetic": true
+    },
+    {
+     "drug": "Lisinopril",
+     "dose": "10 mg",
+     "frequency": "Daily",
+     "start": "2017-02-10",
+     "prescriber": "SYN-DR-A01",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-09-02",
+     "test": "HbA1c",
+     "value": "7.9",
+     "unit": "%",
+     "reference": "<7.0",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-02",
+     "test": "Creatinine",
+     "value": "1.0",
+     "unit": "mg/dL",
+     "reference": "0.7-1.3",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-02",
+     "test": "eGFR",
+     "value": "82",
+     "unit": "mL/min",
+     "reference": ">60",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-02",
+     "test": "LDL",
+     "value": "128",
+     "unit": "mg/dL",
+     "reference": "<100",
+     "flag": "H",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-09-02",
+     "type": "Follow-up",
+     "chief_complaint": "Diabetes review",
+     "subjective": "Reports good adherence; occasional fatigue.",
+     "objective": "BP 138/86, BMI 31.",
+     "assessment": "T2DM above goal; HTN borderline.",
+     "plan": "Continue metformin; dietitian referral; repeat HbA1c in 3 months.",
+     "cpt": "99214",
+     "charge_usd": 185,
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-18",
+     "type": "Follow-up",
+     "chief_complaint": "BP check",
+     "subjective": "No new symptoms.",
+     "objective": "BP 132/82.",
+     "assessment": "HTN improving.",
+     "plan": "Continue lisinopril; home BP log.",
+     "cpt": "99213",
+     "charge_usd": 120,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "HbA1c <7.0%",
+     "BP <130/80"
+    ],
+    "actions": [
+     "Dietitian referral",
+     "Daily home BP log",
+     "Annual eye and foot exam"
+    ],
+    "follow_up": "3 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0002",
+   "synthetic": true,
+   "name": "Maren Quill",
+   "dob": "1992-07-22",
+   "sex": "F",
+   "insurance_plan": "SYN-PLAN-C",
+   "conditions": [
+    {
+     "dx": "Asthma, persistent mild",
+     "icd10": "J45.30",
+     "onset": "2004",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Sulfonamide antibiotics",
+     "reaction": "Hives",
+     "severity": "Moderate",
+     "synthetic": true
+    },
+    {
+     "substance": "Latex",
+     "reaction": "Contact dermatitis",
+     "severity": "Mild",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Albuterol inhaler",
+     "dose": "90 mcg 2 puffs",
+     "frequency": "PRN",
+     "start": "2015-03-01",
+     "prescriber": "SYN-DR-B02",
+     "synthetic": true
+    },
+    {
+     "drug": "Fluticasone inhaler",
+     "dose": "110 mcg 2 puffs",
+     "frequency": "BID",
+     "start": "2022-09-15",
+     "prescriber": "SYN-DR-B02",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-09-10",
+     "test": "Eosinophils",
+     "value": "5",
+     "unit": "%",
+     "reference": "1-4",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-10",
+     "test": "Total IgE",
+     "value": "210",
+     "unit": "IU/mL",
+     "reference": "<100",
+     "flag": "H",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-09-10",
+     "type": "Routine",
+     "chief_complaint": "Night cough",
+     "subjective": "Cough 2 nights/week; seasonal triggers.",
+     "objective": "Lungs clear; peak flow 92% predicted.",
+     "assessment": "Asthma partially controlled.",
+     "plan": "Continue controller; trigger avoidance; recheck 3 months.",
+     "cpt": "99214",
+     "charge_usd": 175,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Night symptoms <1/week"
+    ],
+    "actions": [
+     "Daily controller inhaler",
+     "Written asthma action plan",
+     "Latex-free setting for procedures"
+    ],
+    "follow_up": "3 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0003",
+   "synthetic": true,
+   "name": "Tobin Marsh",
+   "dob": "1955-01-09",
+   "sex": "M",
+   "insurance_plan": "SYN-PLAN-A",
+   "conditions": [
+    {
+     "dx": "Chronic heart failure",
+     "icd10": "I50.22",
+     "onset": "2021",
+     "synthetic": true
+    },
+    {
+     "dx": "Atrial fibrillation",
+     "icd10": "I48.91",
+     "onset": "2020",
+     "synthetic": true
+    }
+   ],
+   "allergies": [],
+   "prescriptions": [
+    {
+     "drug": "Apixaban",
+     "dose": "5 mg",
+     "frequency": "BID",
+     "start": "2020-08-20",
+     "prescriber": "SYN-DR-C03",
+     "synthetic": true
+    },
+    {
+     "drug": "Furosemide",
+     "dose": "40 mg",
+     "frequency": "Daily",
+     "start": "2021-04-05",
+     "prescriber": "SYN-DR-C03",
+     "synthetic": true
+    },
+    {
+     "drug": "Carvedilol",
+     "dose": "12.5 mg",
+     "frequency": "BID",
+     "start": "2021-04-05",
+     "prescriber": "SYN-DR-C03",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-09-15",
+     "test": "BNP",
+     "value": "640",
+     "unit": "pg/mL",
+     "reference": "<100",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-15",
+     "test": "Potassium",
+     "value": "4.1",
+     "unit": "mmol/L",
+     "reference": "3.5-5.0",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-15",
+     "test": "Creatinine",
+     "value": "1.4",
+     "unit": "mg/dL",
+     "reference": "0.7-1.3",
+     "flag": "H",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-09-15",
+     "type": "Follow-up",
+     "chief_complaint": "Ankle swelling",
+     "subjective": "Mild swelling, stable breathlessness.",
+     "objective": "BP 124/74, HR 68, 1+ edema.",
+     "assessment": "HF compensated; AF rate controlled.",
+     "plan": "Continue regimen; daily weights; low-sodium diet.",
+     "cpt": "99214",
+     "charge_usd": 190,
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-20",
+     "type": "Follow-up",
+     "chief_complaint": "Routine",
+     "subjective": "Stable.",
+     "objective": "Weight stable.",
+     "assessment": "Stable.",
+     "plan": "Continue; cardiology review.",
+     "cpt": "99213",
+     "charge_usd": 120,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Maintain dry weight",
+     "Stroke prevention"
+    ],
+    "actions": [
+     "Daily weights",
+     "Sodium <2 g/day",
+     "Adherence to anticoagulant"
+    ],
+    "follow_up": "2 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0004",
+   "synthetic": true,
+   "name": "Lysa Penhallow",
+   "dob": "1981-11-30",
+   "sex": "F",
+   "insurance_plan": "SYN-PLAN-B",
+   "conditions": [
+    {
+     "dx": "Hypothyroidism",
+     "icd10": "E03.9",
+     "onset": "2012",
+     "synthetic": true
+    },
+    {
+     "dx": "Migraine without aura",
+     "icd10": "G43.009",
+     "onset": "2009",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Codeine",
+     "reaction": "Nausea",
+     "severity": "Mild",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Levothyroxine",
+     "dose": "75 mcg",
+     "frequency": "Daily",
+     "start": "2012-05-01",
+     "prescriber": "SYN-DR-D04",
+     "synthetic": true
+    },
+    {
+     "drug": "Sumatriptan",
+     "dose": "50 mg",
+     "frequency": "PRN",
+     "start": "2018-01-12",
+     "prescriber": "SYN-DR-D04",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-09-21",
+     "test": "TSH",
+     "value": "3.2",
+     "unit": "mIU/L",
+     "reference": "0.4-4.0",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-21",
+     "test": "Free T4",
+     "value": "1.1",
+     "unit": "ng/dL",
+     "reference": "0.8-1.8",
+     "flag": "",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-09-21",
+     "type": "Routine",
+     "chief_complaint": "Headaches",
+     "subjective": "2 migraines/month, responds to triptan.",
+     "objective": "Neuro exam normal.",
+     "assessment": "Migraine stable; thyroid replacement adequate.",
+     "plan": "Continue current therapy; headache diary.",
+     "cpt": "99213",
+     "charge_usd": 120,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Migraine <2/month",
+     "TSH in range"
+    ],
+    "actions": [
+     "Headache diary",
+     "Take levothyroxine fasting"
+    ],
+    "follow_up": "6 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0005",
+   "synthetic": true,
+   "name": "Corin Ashby",
+   "dob": "1997-05-03",
+   "sex": "M",
+   "insurance_plan": "SYN-PLAN-C",
+   "conditions": [
+    {
+     "dx": "Major depressive disorder, moderate",
+     "icd10": "F32.1",
+     "onset": "2024",
+     "synthetic": true
+    },
+    {
+     "dx": "GERD",
+     "icd10": "K21.9",
+     "onset": "2023",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Shellfish",
+     "reaction": "Hives",
+     "severity": "Moderate",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Sertraline",
+     "dose": "50 mg",
+     "frequency": "Daily",
+     "start": "2024-09-10",
+     "prescriber": "SYN-DR-E05",
+     "synthetic": true
+    },
+    {
+     "drug": "Omeprazole",
+     "dose": "20 mg",
+     "frequency": "Daily",
+     "start": "2023-06-01",
+     "prescriber": "SYN-DR-E05",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-10-05",
+     "test": "TSH",
+     "value": "2.0",
+     "unit": "mIU/L",
+     "reference": "0.4-4.0",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-10-05",
+     "test": "Vitamin D",
+     "value": "24",
+     "unit": "ng/mL",
+     "reference": "30-100",
+     "flag": "L",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-10-05",
+     "type": "Follow-up",
+     "chief_complaint": "Mood review",
+     "subjective": "Mood improved; sleep better.",
+     "objective": "PHQ-9 score 8.",
+     "assessment": "Depression improving.",
+     "plan": "Continue sertraline; counselling; vitamin D supplement advised.",
+     "cpt": "99214",
+     "charge_usd": 185,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "PHQ-9 <5"
+    ],
+    "actions": [
+     "Weekly counselling",
+     "Sleep hygiene",
+     "Vitamin D supplement"
+    ],
+    "follow_up": "6 weeks",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0006",
+   "synthetic": true,
+   "name": "Idris Wexley",
+   "dob": "1962-09-17",
+   "sex": "M",
+   "insurance_plan": "SYN-PLAN-A",
+   "conditions": [
+    {
+     "dx": "COPD",
+     "icd10": "J44.9",
+     "onset": "2020",
+     "synthetic": true
+    },
+    {
+     "dx": "Hyperlipidemia",
+     "icd10": "E78.5",
+     "onset": "2018",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Aspirin",
+     "reaction": "Bronchospasm",
+     "severity": "Severe",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Tiotropium",
+     "dose": "18 mcg inhaled",
+     "frequency": "Daily",
+     "start": "2020-10-01",
+     "prescriber": "SYN-DR-F06",
+     "synthetic": true
+    },
+    {
+     "drug": "Atorvastatin",
+     "dose": "40 mg",
+     "frequency": "Daily",
+     "start": "2018-03-15",
+     "prescriber": "SYN-DR-F06",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-09-28",
+     "test": "LDL",
+     "value": "96",
+     "unit": "mg/dL",
+     "reference": "<100",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-28",
+     "test": "ALT",
+     "value": "28",
+     "unit": "U/L",
+     "reference": "7-56",
+     "flag": "",
+     "synthetic": true
+    },
+    {
+     "date": "2026-09-28",
+     "test": "FEV1",
+     "value": "62",
+     "unit": "% predicted",
+     "reference": ">80",
+     "flag": "L",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-09-28",
+     "type": "Follow-up",
+     "chief_complaint": "Breathlessness",
+     "subjective": "Stable exertional dyspnea.",
+     "objective": "SpO2 94% RA.",
+     "assessment": "COPD stable.",
+     "plan": "Continue tiotropium; pulmonary rehab; vaccines.",
+     "cpt": "99214",
+     "charge_usd": 185,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "No exacerbations"
+    ],
+    "actions": [
+     "Pulmonary rehab",
+     "Annual influenza vaccine",
+     "NSAID/aspirin avoidance"
+    ],
+    "follow_up": "3 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0007",
+   "synthetic": true,
+   "name": "Nessa Torrin",
+   "dob": "1974-02-25",
+   "sex": "F",
+   "insurance_plan": "SYN-PLAN-B",
+   "conditions": [
+    {
+     "dx": "Primary osteoarthritis, knee",
+     "icd10": "M17.9",
+     "onset": "2022",
+     "synthetic": true
+    },
+    {
+     "dx": "Prediabetes",
+     "icd10": "R73.03",
+     "onset": "2025",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Morphine",
+     "reaction": "Itching",
+     "severity": "Mild",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Acetaminophen",
+     "dose": "650 mg",
+     "frequency": "PRN",
+     "start": "2022-04-01",
+     "prescriber": "SYN-DR-G07",
+     "synthetic": true
+    },
+    {
+     "drug": "Diclofenac topical gel",
+     "dose": "1%",
+     "frequency": "QID PRN",
+     "start": "2023-01-10",
+     "prescriber": "SYN-DR-G07",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-10-12",
+     "test": "HbA1c",
+     "value": "6.0",
+     "unit": "%",
+     "reference": "<5.7",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-10-12",
+     "test": "Fasting glucose",
+     "value": "108",
+     "unit": "mg/dL",
+     "reference": "70-99",
+     "flag": "H",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-10-12",
+     "type": "Routine",
+     "chief_complaint": "Knee pain",
+     "subjective": "Pain 4/10 with stairs.",
+     "objective": "Mild crepitus.",
+     "assessment": "OA stable; prediabetes.",
+     "plan": "Weight management; physiotherapy.",
+     "cpt": "99213",
+     "charge_usd": 120,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Pain <3/10",
+     "HbA1c <5.7%"
+    ],
+    "actions": [
+     "Physiotherapy",
+     "Walking programme",
+     "Dietitian"
+    ],
+    "follow_up": "4 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0008",
+   "synthetic": true,
+   "name": "Perrin Halloway",
+   "dob": "1985-12-08",
+   "sex": "F",
+   "insurance_plan": "SYN-PLAN-C",
+   "conditions": [
+    {
+     "dx": "Iron deficiency anemia",
+     "icd10": "D50.9",
+     "onset": "2025",
+     "synthetic": true
+    },
+    {
+     "dx": "Polycystic ovary syndrome",
+     "icd10": "E28.2",
+     "onset": "2015",
+     "synthetic": true
+    }
+   ],
+   "allergies": [],
+   "prescriptions": [
+    {
+     "drug": "Ferrous sulfate",
+     "dose": "325 mg",
+     "frequency": "Daily",
+     "start": "2025-11-01",
+     "prescriber": "SYN-DR-H08",
+     "synthetic": true
+    },
+    {
+     "drug": "Metformin",
+     "dose": "500 mg",
+     "frequency": "BID",
+     "start": "2019-02-20",
+     "prescriber": "SYN-DR-H08",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-10-19",
+     "test": "Hemoglobin",
+     "value": "10.2",
+     "unit": "g/dL",
+     "reference": "12-15.5",
+     "flag": "L",
+     "synthetic": true
+    },
+    {
+     "date": "2026-10-19",
+     "test": "Ferritin",
+     "value": "9",
+     "unit": "ng/mL",
+     "reference": "15-150",
+     "flag": "L",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-10-19",
+     "type": "Follow-up",
+     "chief_complaint": "Fatigue",
+     "subjective": "Fatigue persists.",
+     "objective": "Pallor mild.",
+     "assessment": "Iron deficiency not yet corrected.",
+     "plan": "Continue iron; evaluate absorption; repeat labs 8 weeks.",
+     "cpt": "99214",
+     "charge_usd": 185,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Hgb >12 g/dL"
+    ],
+    "actions": [
+     "Iron with vitamin C",
+     "Repeat CBC and ferritin"
+    ],
+    "follow_up": "8 weeks",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0009",
+   "synthetic": true,
+   "name": "Gideon Rask",
+   "dob": "1949-06-01",
+   "sex": "M",
+   "insurance_plan": "SYN-PLAN-A",
+   "conditions": [
+    {
+     "dx": "CKD stage 3b",
+     "icd10": "N18.32",
+     "onset": "2022",
+     "synthetic": true
+    },
+    {
+     "dx": "Hypertension",
+     "icd10": "I10",
+     "onset": "2005",
+     "synthetic": true
+    },
+    {
+     "dx": "Gout",
+     "icd10": "M10.9",
+     "onset": "2016",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "ACE inhibitors",
+     "reaction": "Angioedema",
+     "severity": "Severe",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Amlodipine",
+     "dose": "5 mg",
+     "frequency": "Daily",
+     "start": "2008-01-10",
+     "prescriber": "SYN-DR-I09",
+     "synthetic": true
+    },
+    {
+     "drug": "Allopurinol",
+     "dose": "100 mg",
+     "frequency": "Daily",
+     "start": "2016-07-01",
+     "prescriber": "SYN-DR-I09",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-11-02",
+     "test": "eGFR",
+     "value": "38",
+     "unit": "mL/min",
+     "reference": ">60",
+     "flag": "L",
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-02",
+     "test": "Creatinine",
+     "value": "1.8",
+     "unit": "mg/dL",
+     "reference": "0.7-1.3",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-02",
+     "test": "Uric acid",
+     "value": "7.4",
+     "unit": "mg/dL",
+     "reference": "3.5-7.2",
+     "flag": "H",
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-02",
+     "test": "Potassium",
+     "value": "4.9",
+     "unit": "mmol/L",
+     "reference": "3.5-5.0",
+     "flag": "",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-11-02",
+     "type": "Follow-up",
+     "chief_complaint": "Kidney review",
+     "subjective": "No gout flares recently.",
+     "objective": "BP 136/80.",
+     "assessment": "CKD stable; urate slightly high.",
+     "plan": "Renal dosing review; avoid NSAIDs and ACE inhibitors.",
+     "cpt": "99214",
+     "charge_usd": 190,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "Preserve renal function",
+     "No gout flares"
+    ],
+    "actions": [
+     "Avoid nephrotoxins",
+     "Hydration",
+     "Nephrology follow-up"
+    ],
+    "follow_up": "3 months",
+    "synthetic": true
+   }
+  },
+  {
+   "patient_id": "SYN-0010",
+   "synthetic": true,
+   "name": "Isolde Fenwick",
+   "dob": "1959-04-19",
+   "sex": "F",
+   "insurance_plan": "SYN-PLAN-B",
+   "conditions": [
+    {
+     "dx": "Osteoporosis",
+     "icd10": "M81.0",
+     "onset": "2023",
+     "synthetic": true
+    },
+    {
+     "dx": "Essential hypertension",
+     "icd10": "I10",
+     "onset": "2015",
+     "synthetic": true
+    }
+   ],
+   "allergies": [
+    {
+     "substance": "Sulfonamide antibiotics",
+     "reaction": "Rash",
+     "severity": "Moderate",
+     "synthetic": true
+    }
+   ],
+   "prescriptions": [
+    {
+     "drug": "Alendronate",
+     "dose": "70 mg",
+     "frequency": "Weekly",
+     "start": "2023-05-02",
+     "prescriber": "SYN-DR-J10",
+     "synthetic": true
+    },
+    {
+     "drug": "Hydrochlorothiazide",
+     "dose": "25 mg",
+     "frequency": "Daily",
+     "start": "2015-09-14",
+     "prescriber": "SYN-DR-J10",
+     "synthetic": true
+    }
+   ],
+   "lab_reports": [
+    {
+     "date": "2026-11-09",
+     "test": "DEXA T-score",
+     "value": "-2.7",
+     "unit": "SD",
+     "reference": ">-1.0",
+     "flag": "L",
+     "synthetic": true
+    },
+    {
+     "date": "2026-11-09",
+     "test": "Calcium",
+     "value": "9.3",
+     "unit": "mg/dL",
+     "reference": "8.6-10.2",
+     "flag": "",
+     "synthetic": true
+    }
+   ],
+   "visits": [
+    {
+     "date": "2026-11-09",
+     "type": "Follow-up",
+     "chief_complaint": "Bone health",
+     "subjective": "No fractures.",
+     "objective": "BP 128/78.",
+     "assessment": "Osteoporosis on therapy.",
+     "plan": "Continue alendronate; pharmacist review of thiazide given sulfonamide allergy label.",
+     "cpt": "99214",
+     "charge_usd": 185,
+     "synthetic": true
+    }
+   ],
+   "care_plan": {
+    "goals": [
+     "No fracture",
+     "BP <130/80"
+    ],
+    "actions": [
+     "Calcium and vitamin D intake",
+     "Weight-bearing exercise",
+     "Pharmacist allergy review"
+    ],
+    "follow_up": "6 months",
+    "synthetic": true
+   }
+  }
+ ]
+}

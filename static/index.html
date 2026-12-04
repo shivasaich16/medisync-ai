@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediSync AI - Governed Patient Context (SYNTHETIC DATA)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5c6670;--bd:#d9dee3;--ac:#0a6ebd;--ok:#1a7f4b;--wn:#b36b00;--er:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1d2126;--tx:#e8ebee;--mu:#9aa5b0;--bd:#323a42;--ac:#4aa3e8;--ok:#4cc58a;--wn:#e0a040;--er:#ef6c5d}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:16px;margin:0}.banner{background:var(--wn);color:#fff;padding:4px 16px;font-size:12px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:16px}.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-bottom:12px}
+nav{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}button,select,input{font:inherit;padding:6px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+button{cursor:pointer}button.primary,nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mu);font-weight:600}
+tr.row{cursor:pointer}tr.row:hover{background:var(--bg)}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--bd)}
+.critical,.high{color:var(--er);font-weight:600}.moderate,.medium{color:var(--wn);font-weight:600}.review,.low{color:var(--mu)}.ok{color:var(--ok)}
+pre{white-space:pre-wrap;margin:0}.muted{color:var(--mu)}.hidden{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+h3{margin:0 0 8px;font-size:14px}details{margin-top:8px}.err{color:var(--er)}
+</style></head><body>
+<div class="banner">100% SYNTHETIC DATA - fictional patients only. Demo access control, not for production.</div>
+<header><h1>MediSync AI</h1><span class="muted">Patient Context, Governed</span><span style="flex:1"></span>
+<label>Sign in as <select id="userSel"></select></label><button class="primary" id="loginBtn">Sign in</button>
+<span id="who" class="tag hidden"></span></header>
+<main>
+<div id="loginMsg" class="card">Choose a demo identity and sign in. Each role sees different fields; every request is audited.</div>
+<nav id="tabs" class="hidden"></nav>
+
+<section id="tab-patients" class="hidden"><div class="grid">
+ <div class="card"><h3>Patient search</h3><input id="q" placeholder="ID, name, condition, drug..." style="width:70%"> <button id="searchBtn">Search</button>
+  <table id="plist" style="margin-top:8px"></table></div>
+ <div class="card"><h3 id="ptitle">Patient record (role-scoped)</h3><div id="pview" class="muted">Select a patient.</div></div></div>
+ <div class="card"><h3>Agents <span id="agentFor" class="muted"></span></h3>
+  <div id="agentBtns" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div><div id="agentOut" style="margin-top:10px"></div></div></section>
+
+<section id="tab-kb" class="hidden"><div class="card"><h3>Knowledge base search (role-scoped)</h3>
+ <input id="kbq" placeholder="e.g. penicillin, HbA1c, CPT" style="width:60%"> <button id="kbBtn">Search</button>
+ <p class="muted">Local fallback over this role's KB document. After upload to Meko Cloud, the same document is searchable via Meko knowledgebase_search.</p><div id="kbOut"></div></div></section>
+
+<section id="tab-audit" class="hidden"><div class="card"><h3>Audit history</h3>
+ <select id="fOutcome"><option value="">all outcomes</option><option>allowed</option><option>denied</option><option>not_found</option></select>
+ <button id="auditBtn">Refresh</button> <button class="primary" id="runAuditor">Run Access Auditor agent</button>
+ <div id="auditAgent" style="margin-top:10px"></div><table id="auditTbl" style="margin-top:10px"></table></div>
+ <div class="card"><h3>Execution traces</h3><div id="traces" class="muted">Loading...</div></div></section>
+
+<section id="tab-gov" class="hidden"><div class="card"><h3>Shared governance memory (mirrored from Meko)</h3><div id="govMem"></div></div>
+ <div class="card"><h3>Role permissions</h3><table id="govPol"></table></div></section>
+</main>
+<script>
+let token=null, me=null, current=null;
+const $=id=>document.getElementById(id);
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{}))k==='class'?e.className=v:k==='on'?Object.entries(v).forEach(([a,b])=>e.addEventListener(a,b)):e.setAttribute(k,v);for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(String(c)));return e}
+async function api(path,opt={}){const r=await fetch(path,{method:opt.method||'GET',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});let data={};try{data=await r.json()}catch(e){}return{status:r.status,data}}
+function renderValue(v){
+ if(v===null||v===undefined)return el('span',{class:'muted'},'-');
+ if(Array.isArray(v)){if(!v.length)return el('span',{class:'muted'},'none');
+  if(typeof v[0]!=='object')return el('span',{},v.join('; '));
+  const keys=[...new Set(v.flatMap(o=>Object.keys(o)))].filter(k=>k!=='synthetic');
+  return el('table',{},el('tr',{},keys.map(k=>el('th',{},k))),v.map(o=>el('tr',{},keys.map(k=>el('td',{},typeof o[k]==='object'?renderValue(o[k]):String(o[k]??''))))))}
+ if(typeof v==='object')return el('div',{},Object.entries(v).filter(([k])=>k!=='synthetic').map(([k,x])=>el('div',{},el('b',{},k+': '),renderValue(x))));
+ return el('span',{},String(v))}
+function sev(s){return el('span',{class:s},s)}
+function showTrace(t){return el('details',{},el('summary',{class:'muted'},'Execution trace '+t.trace_id.slice(0,8)+' ('+t.steps.length+' steps)'),
+ el('table',{},t.steps.map(s=>el('tr',{},el('td',{},s.ts.slice(11,19)),el('td',{},s.step),el('td',{},s.detail)))))}
+function setTab(name){for(const s of document.querySelectorAll('main > section'))s.classList.add('hidden');$('tab-'+name).classList.remove('hidden');
+ for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.tab===name);
+ if(name==='audit'){loadAudit();loadTraces()}if(name==='gov')loadGov()}
+function buildTabs(){const t=$('tabs');t.replaceChildren();const defs=me.audit?[['audit','Audit history'],['gov','Governance']]:[['patients','Patients & agents'],['kb','Knowledge base'],['gov','Governance']];
+ defs.forEach(([k,l])=>t.append(el('button',{'data-tab':k,on:{click:()=>setTab(k)}},l)));t.classList.remove('hidden');setTab(defs[0][0])}
+async function login(){const r=await api('/api/login',{method:'POST',body:{user:$('userSel').value}});if(r.status!==200){$('loginMsg').textContent='Login failed';return}
+ token=r.data.token;me=(await api('/api/me')).data;$('who').textContent=me.display+' ['+me.role+']';$('who').classList.remove('hidden');$('loginMsg').classList.add('hidden');current=null;$('pview').textContent='Select a patient.';$('agentOut').replaceChildren();buildTabs();if(!me.audit)searchPatients()}
+async function searchPatients(){const r=await api('/api/patients?q='+encodeURIComponent($('q').value));const t=$('plist');t.replaceChildren();
+ if(r.status!==200){t.append(el('tr',{},el('td',{class:'err'},r.data.error||'error')));return}
+ t.append(el('tr',{},el('th',{},'ID'),el('th',{},'Name')));
+ r.data.patients.forEach(p=>t.append(el('tr',{class:'row',on:{click:()=>openPatient(p.patient_id)}},el('td',{},p.patient_id),el('td',{},p.name))));
+ if(!r.data.patients.length)t.append(el('tr',{},el('td',{class:'muted',colspan:2},'No matches')))}
+async function openPatient(id){current=id;const r=await api('/api/patients/'+id);const v=$('pview');v.replaceChildren();$('ptitle').textContent='Patient '+id+' (role-scoped)';
+ if(r.status!==200){v.append(el('span',{class:'err'},r.data.error));return}
+ v.append(el('p',{},el('span',{class:'tag ok'},'synthetic=true'),' ',el('span',{class:'muted'},'Visible: '+r.data.fields_returned.join(', ')+' | Withheld: '+(r.data.fields_denied.join(', ')||'none'))));
+ for(const[k,x]of Object.entries(r.data.patient)){if(k==='synthetic')continue;v.append(el('div',{class:'card'},el('b',{},k),el('div',{},renderValue(x))))}
+ buildAgentBtns()}
+function buildAgentBtns(){const b=$('agentBtns');b.replaceChildren();$('agentFor').textContent=current?'for '+current:'';
+ const defs={summariser:'Patient Summariser',medrec:'Medication Reconciliation',coordinator:'Care Coordinator'};
+ for(const a of me.agents){if(!defs[a])continue;if(a==='medrec')b.append(el('input',{id:'proposed',placeholder:'optional proposed drug'}));
+  b.append(el('button',{class:'primary',on:{click:()=>runAgent(a)}},defs[a]))}}
+async function runAgent(a){if(!current)return;const body={patient_id:current};if(a==='medrec')body.proposed_drug=$('proposed').value;
+ const r=await api('/api/agents/'+a,{method:'POST',body});const o=$('agentOut');o.replaceChildren();
+ if(r.status!==200){o.append(el('span',{class:'err'},'HTTP '+r.status+': '+(r.data.error||'')));return}
+ const d=r.data;
+ if(a==='summariser')o.append(el('pre',{},d.summary),el('p',{class:'muted'},'Sources: '+d.sources.join(', ')));
+ if(a==='medrec'){o.append(el('p',{},'Status: ',el('b',{class:d.status==='FLAGS'?'high':'ok'},d.status),' - '+d.medications_reviewed.length+' medication(s) reviewed'));
+  if(d.flags.length)o.append(el('table',{},el('tr',{},['Severity','Type','Drug','Detail'].map(h=>el('th',{},h))),d.flags.map(f=>el('tr',{},el('td',{},sev(f.severity)),el('td',{},f.type+(f.proposed?' (proposed)':'')),el('td',{},f.drug),el('td',{},f.detail)))));
+  o.append(el('p',{class:'muted'},d.disclaimer))}
+ if(a==='coordinator'){const n=d.next_follow_up;o.append(el('p',{},'Next follow-up due ',el('b',{},n.due),' - ',sev(n.status==='overdue'?'high':n.status==='due_soon'?'medium':'low'),' ('+n.status+', '+n.days_until_due+' days)'),
+  el('table',{},el('tr',{},['Priority','Task','Type','Due'].map(h=>el('th',{},h))),d.tasks.map(x=>el('tr',{},el('td',{},sev(x.priority)),el('td',{},x.task),el('td',{},x.type),el('td',{},x.due||'')))))}
+ o.append(showTrace(d.trace))}
+async function kbSearch(){const r=await api('/api/kb/search?q='+encodeURIComponent($('kbq').value));const o=$('kbOut');o.replaceChildren();
+ if(r.status!==200){o.append(el('span',{class:'err'},r.data.error));return}if(!r.data.results.length)o.append(el('p',{class:'muted'},'No passages.'));
+ r.data.results.forEach(x=>o.append(el('div',{class:'card'},el('b',{},(x.patient_id||'')+' (score '+x.score+')'),el('pre',{},x.passage))))}
+async function loadAudit(){const o=$('fOutcome').value;const r=await api('/api/audit?limit=100'+(o?'&outcome='+o:''));const t=$('auditTbl');t.replaceChildren();
+ if(r.status!==200){t.append(el('tr',{},el('td',{class:'err'},r.data.error)));return}
+ t.append(el('tr',{},['Time','User','Role','Action','Patient','Outcome','Fields returned','Withheld'].map(h=>el('th',{},h))));
+ r.data.events.forEach(e=>t.append(el('tr',{},el('td',{},e.ts.slice(11,19)),el('td',{},e.user),el('td',{},e.role),el('td',{},e.action),el('td',{},e.patient_id||''),
+  el('td',{class:e.outcome==='allowed'?'ok':'high'},e.outcome+' ('+e.status+')'),el('td',{},e.fields_returned.join(', ')),el('td',{},e.fields_denied.join(', ')))))}
+async function loadTraces(){const r=await api('/api/traces');const o=$('traces');o.replaceChildren();if(r.status!==200)return;
+ if(!r.data.traces.length)o.append('No traces yet - run an agent as another role first.');r.data.traces.forEach(t=>o.append(el('div',{},el('b',{},t.agent),' ',el('span',{class:'muted'},t.user+' on '+(t.patient_id||'audit log')),showTrace(t))))}
+async function runAuditor(){const r=await api('/api/agents/auditor',{method:'POST',body:{}});const o=$('auditAgent');o.replaceChildren();
+ if(r.status!==200){o.append(el('span',{class:'err'},r.data.error));return}const d=r.data;
+ o.append(el('p',{},d.total_events+' events, '+d.denied_events+' denied.'),el('table',{},el('tr',{},['Severity','User','Finding'].map(h=>el('th',{},h))),
+  d.findings.length?d.findings.map(f=>el('tr',{},el('td',{},sev(f.severity)),el('td',{},f.user),el('td',{},f.finding))):el('tr',{},el('td',{class:'muted',colspan:3},'No findings'))),showTrace(d.trace));loadAudit();loadTraces()}
+async function loadGov(){const r=await api('/api/governance');if(r.status!==200)return;const m=$('govMem');m.replaceChildren(el('p',{class:'muted'},r.data.source));
+ r.data.memories.forEach(x=>m.append(el('div',{class:'card'},el('b',{},x.agent_id),el('div',{},x.text),el('div',{class:'muted'},'Meko memory '+x.meko_memory_id))));
+ const t=$('govPol');t.replaceChildren(el('tr',{},['Role','Datapack','Fields','Agents','Notes'].map(h=>el('th',{},h))));
+ Object.entries(r.data.policy).forEach(([k,p])=>t.append(el('tr',{},el('td',{},p.label+' ('+k+')'),el('td',{},p.datapack),el('td',{},p.fields.join(', ')||'none'),el('td',{},p.agents.join(', ')),el('td',{},p.notes))))}
+(async()=>{const r=await api('/api/users');r.data.users.forEach(u=>$('userSel').append(el('option',{value:u.user},u.display+' - '+u.role)));
+ $('loginBtn').onclick=login;$('searchBtn').onclick=searchPatients;$('q').onkeydown=e=>{if(e.key==='Enter')searchPatients()};
+ $('kbBtn').onclick=kbSearch;$('auditBtn').onclick=loadAudit;$('runAuditor').onclick=runAuditor})();
+</script></body></html>
